@@ -1,0 +1,5 @@
+import Link from 'next/link';import {SECTIONS} from '@/lib/sections';import {r2Configured} from '@/lib/r2';import {fbConfigured} from '@/lib/firebase';
+export default function Admin(){const warn=[!fbConfigured()&&'Firebase غير مُعد — التعديلات لن تُحفظ',!r2Configured()&&'Cloudflare R2 غير مُعد — رفع الصور والفيديوهات لن يعمل'].filter(Boolean);
+return(<div className="mx-auto max-w-4xl"><h1 className="font-serif text-3xl text-gold md:text-4xl">أهلاً 👋</h1><p className="mt-2 text-sm text-mute">اختر القسم اللي عايز تعدّله. كل قسم له صفحة مستقلة، والحفظ يحدّث الموقع فورًا.</p>
+{warn.map(w=><p key={w} role="alert" className="mt-4 border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-300">{w}</p>)}
+<ul className="mt-8 grid gap-3 sm:grid-cols-2">{SECTIONS.map(s=><li key={s.slug}><Link href={`/admin/${s.slug}`} className="block h-full border border-gold/25 bg-panel p-5 transition hover:-translate-y-0.5 hover:border-gold"><b className="text-gold2">{s.title}</b><span className="mt-1.5 block text-sm leading-6 text-mute">{s.desc}</span></Link></li>)}</ul></div>)}

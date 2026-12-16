@@ -1,0 +1,3 @@
+export default function Brands({c}){const b=c.brands,rep=Array.from({length:Math.max(8,b.items.length*4)},(_,i)=>b.items[i%b.items.length]);
+return(<section aria-label={b.label} className="overflow-hidden py-9"><p className="label mb-6 text-center">{b.label}</p><p className="sr-only">{b.items.join(', ')}</p>
+<div className="mask-x overflow-hidden" aria-hidden="true"><ul className="marquee flex w-max items-center">{[...rep,...rep].map((n,k)=><li key={k} className="whitespace-nowrap px-8 font-serif text-[1.1rem] tracking-[.28em] text-white/35 md:px-12 md:text-[1.4rem]">{n}</li>)}</ul></div></section>)}

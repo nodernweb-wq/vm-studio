@@ -1,0 +1,9 @@
+'use client';
+import {useRef,useState,useEffect} from 'react';import Icon from './ui/Icon';
+export default function Reviews({c}){const r=c.reviews,ui=c.ui,n=r.items.length,ref=useRef(null),[i,setI]=useState(0);
+useEffect(()=>{const e=ref.current,f=()=>setI(Math.round(e.scrollLeft/e.clientWidth));e.addEventListener('scroll',f,{passive:true});return()=>e.removeEventListener('scroll',f)},[]);
+const go=k=>ref.current.scrollTo({left:ref.current.clientWidth*((k+n)%n),behavior:'smooth'});
+const b='grid h-10 w-10 place-items-center border border-gold/50 text-gold transition hover:bg-gold hover:text-ink';
+return(<section id="reviews" aria-labelledby="rev-h" className="mx-auto max-w-4xl px-5 py-14 md:py-24"><div className="reveal mb-8"><p className="label mb-3">{r.label}</p><h2 id="rev-h" className="title">{r.title}</h2></div>
+<div ref={ref} className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">{r.items.map(t=><figure key={t.name} className="w-full shrink-0 snap-center pe-2"><blockquote className="font-serif text-[1.55rem] font-medium italic leading-[1.35] md:text-[2.3rem]">“{t.quote}”</blockquote><figcaption className="mt-6"><b className="block text-[.8125rem] font-semibold tracking-[.14em] text-gold">{t.name}</b><span className="text-[.6875rem] tracking-[.2em] text-mute">{t.role}</span></figcaption></figure>)}</div>
+{n>1&&<div className="mt-7 flex items-center gap-4"><button type="button" onClick={()=>go(i-1)} aria-label={ui.prev} className={b}><Icon n="left" className="h-4 w-4"/></button><ul className="flex gap-2">{r.items.map((t,k)=><li key={t.name}><button type="button" aria-label={`${k+1}`} aria-current={k===i} onClick={()=>go(k)} className={`block h-1.5 transition-all duration-500 ${k===i?'w-7 bg-gold':'w-1.5 bg-white/25'}`}/></li>)}</ul><button type="button" onClick={()=>go(i+1)} aria-label={ui.next} className={b}><Icon n="right" className="h-4 w-4"/></button></div>}</section>)}

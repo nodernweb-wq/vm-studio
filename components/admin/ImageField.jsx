@@ -1,0 +1,6 @@
+'use client';
+import {useState} from 'react';import {uploadImage,errMsg} from '@/lib/upload';
+export default function ImageField({label,value,onChange,ctx,edge=2200}){const [p,setP]=useState(null),[err,setErr]=useState('');
+async function pick(f){if(!f)return;setErr('');setP(0);try{const u=await uploadImage(f,edge,setP);ctx.fresh.current.add(u);if(value&&ctx.isR2(value))ctx.trash.current.add(value);onChange(u)}catch(e){setErr(errMsg(e))}setP(null)}
+return(<div className="grid gap-2"><span className="text-xs text-mute">{label}</span><div className="flex items-center gap-4">{value?<img src={value} alt="" className="h-20 w-20 border border-line bg-black object-contain"/>:<span className="grid h-20 w-20 place-items-center border border-dashed border-line text-xs text-mute">لا توجد</span>}
+<label className="cursor-pointer border border-gold/50 px-4 py-2.5 text-sm text-gold transition hover:bg-gold hover:text-ink"><input type="file" hidden accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files[0];e.target.value='';pick(f)}}/>{p!==null?`جاري الرفع ${Math.round(p*100)}%`:value?'استبدال الصورة':'رفع صورة'}</label></div>{err&&<p className="text-xs text-red-400">{err}</p>}</div>)}

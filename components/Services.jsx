@@ -1,0 +1,3 @@
+import Icon from './ui/Icon';
+export default function Services({c}){const s=c.services;return(<section id="services" aria-labelledby="services-h" className="mx-auto max-w-6xl px-5 py-14 md:py-24 lg:px-8"><div className="reveal mb-8"><p className="label mb-3">{s.label}</p><h2 id="services-h" className="title">{s.title}</h2></div>
+<div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">{s.items.map(i=><article key={i.title} className="reveal border border-gold/25 bg-panel p-4 transition duration-500 hover:-translate-y-1 hover:border-gold md:p-6"><Icon n={i.icon} className="h-6 w-6 text-gold"/><h3 className="mt-4 text-[1rem] font-semibold leading-snug">{i.title}</h3><p className="mt-2 text-[.8125rem] leading-6 text-mute">{i.text}</p></article>)}</div></section>)}

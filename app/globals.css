@@ -1,0 +1,29 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{--nav:3.75rem;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + .5rem);background:#0a0a0a;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{@apply bg-ink font-sans text-white antialiased;overflow-x:clip}
+input,select,textarea,button{font:inherit}
+.btn{@apply relative inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[.75rem] font-semibold uppercase tracking-[.16em] transition duration-300 ease-out hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold}
+.btn-gold{@apply bg-gold text-ink hover:bg-gold2 hover:shadow-[0_14px_34px_-14px_rgba(212,168,75,.9)]}
+.btn-line{@apply border border-gold/50 text-white hover:border-gold hover:text-gold2}
+.label{@apply text-[.6875rem] font-semibold uppercase tracking-[.26em] text-gold}
+.title{@apply font-serif text-[2rem] font-medium leading-[1.1] md:text-[3rem]}
+@keyframes navDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.1}50%{transform:scale(1.04);opacity:.15}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes tab{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(212,168,75,.5)}100%{box-shadow:0 0 0 14px rgba(212,168,75,0)}}
+.nav-in{animation:navDown .8s cubic-bezier(.16,1,.3,1) both}
+.fade-u{animation:fadeUp .9s cubic-bezier(.16,1,.3,1) var(--d,.3s) both}
+.wm{animation:breathe 9s ease-in-out infinite}
+.marquee{animation:marquee 34s linear infinite}.marquee:hover{animation-play-state:paused}
+.tab-in{animation:tab .45s cubic-bezier(.16,1,.3,1) both}.fab{animation:ring 2.6s ease-out infinite}
+.mask-x{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+dialog.modal[open]{animation:pop .35s cubic-bezier(.16,1,.3,1)}
+dialog.modal::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(4px)}
+dialog.modal[open]::backdrop{animation:fade .3s ease-out}
+@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

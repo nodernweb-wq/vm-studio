@@ -1,0 +1,6 @@
+import Img from './ui/Img';import Icon from './ui/Icon';
+export default function Footer({c}){const s=c.site,f=c.footer,soc=[['instagram',s.instagram.url,'Instagram'],['facebook',s.facebook.url,'Facebook'],['chat',`https://wa.me/${s.whatsapp}`,'WhatsApp']].filter(x=>x[1]);
+return(<footer className="border-t border-line px-5 pb-24 pt-12 text-center"><Img src={c.brand.mark} alt={s.name} width={44} height={35} loading="lazy" className="mx-auto h-9 w-auto"/>
+<nav aria-label="Footer" className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[.6875rem] font-semibold tracking-[.22em] text-mute">{f.nav.map(([t,h])=><a key={h} href={h} className="transition hover:text-gold">{t}</a>)}</nav>
+<ul className="mt-6 flex justify-center gap-3">{soc.map(([i,u,n])=><li key={n}><a href={u} target="_blank" rel="noopener noreferrer me" aria-label={n} className="grid h-10 w-10 place-items-center border border-line text-mute transition duration-300 hover:-translate-y-1 hover:border-gold hover:text-gold"><Icon n={i} className="h-[1.1rem] w-[1.1rem]"/></a></li>)}</ul>
+<p className="mt-8 text-[.75rem] text-mute">© {new Date().getFullYear()} {f.rights}</p><p className="mt-1 text-[.6875rem] tracking-wider text-white/30">{f.tag}</p></footer>)}

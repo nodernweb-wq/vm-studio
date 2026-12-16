@@ -1,0 +1,4 @@
+'use client';
+export default function SaveBar({dirty,busy,msg,onSave,onReset,resetLabel='تراجع عن التعديلات'}){return(<div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/30 bg-ink/95 backdrop-blur lg:ms-[17rem]"><div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+<p role="status" className={`text-sm ${dirty?'text-gold2':'text-mute'}`}>{msg||(dirty?'● توجد تعديلات غير محفوظة':'لا توجد تعديلات')}</p>
+<div className="flex gap-2"><button type="button" disabled={!dirty||busy} onClick={onReset} className="border border-line px-4 py-2.5 text-sm transition hover:border-gold disabled:opacity-30">{resetLabel}</button><button type="button" disabled={!dirty||busy} onClick={onSave} className="bg-gold px-6 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold2 disabled:opacity-40">{busy?'جاري الحفظ...':'حفظ التعديلات'}</button></div></div></div>)}

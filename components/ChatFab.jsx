@@ -1,0 +1,2 @@
+import Icon from './ui/Icon';
+export default function ChatFab({c}){const s=c.site;return(<a href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(c.contact.waMsg)}`} target="_blank" rel="noopener" aria-label={c.ui.whatsappAria} className="fab fixed bottom-5 end-4 z-50 grid h-12 w-12 place-items-center bg-gold text-ink shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-gold2"><Icon n="chat" className="h-5 w-5"/></a>)}
