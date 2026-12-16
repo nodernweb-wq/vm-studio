@@ -25,5 +25,42 @@ input,select,textarea,button{font:inherit}
 dialog.modal[open]{animation:pop .35s cubic-bezier(.16,1,.3,1)}
 dialog.modal::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(4px)}
 dialog.modal[open]::backdrop{animation:fade .3s ease-out}
-@supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+/* ---- animations (scroll reveals are switched on by components/Motion.jsx) ---- */
+@keyframes left{from{opacity:0;transform:translateX(-48px)}}
+@keyframes right{from{opacity:0;transform:translateX(48px)}}
+@keyframes up{from{opacity:0;transform:translateY(46px)}}
+@keyframes zoom{from{opacity:0;transform:translateY(34px) scale(.88)}}
+@keyframes flip{from{opacity:0;transform:perspective(800px) rotateX(-28deg) translateY(40px)}}
+@keyframes wipe{from{opacity:0;clip-path:inset(100% -20px -20px -20px);transform:translateY(30px)}to{clip-path:inset(-20px)}}
+@keyframes iconIn{from{opacity:0;transform:scale(0) rotate(-90deg)}}
+@keyframes line{from{transform:scaleX(0)}}
+@keyframes sweep{to{transform:translateX(370%) skewX(-20deg)}}
+@keyframes textShine{to{background-position:-200% center}}
+@keyframes float{50%{transform:translateY(-6px)}}
+html[data-motion] .reveal:not([data-in]){opacity:0}
+html[data-motion] .reveal[data-in]{animation:up .9s cubic-bezier(.16,1,.3,1) calc(var(--s,0)*110ms) backwards}
+html[data-motion] #services article.reveal[data-in]{animation-name:flip}
+html[data-motion] #work li.reveal[data-in]{animation-name:zoom}
+html[data-motion] #about .reveal[data-in]:first-child,html[data-motion] #contact .reveal[data-in]:first-child{animation-name:left}
+html[data-motion] #about .reveal[data-in]:last-child{animation-name:wipe;animation-duration:1.2s}
+html[data-motion] #contact .reveal[data-in]:last-child{animation-name:right}
+html[data-motion] #services article[data-in] svg{animation:iconIn .8s cubic-bezier(.34,1.56,.64,1) calc(var(--s,0)*110ms + .35s) backwards}
+html[data-motion] #process li[data-in]{position:relative}
+html[data-motion] #process li[data-in]::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:#ecc97a;transform-origin:left;animation:line 1.1s ease-out calc(var(--s,0)*220ms + .3s) backwards}
+#services article svg{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#services article:hover svg{transform:scale(1.25) rotate(-8deg)}
+.btn{overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
+@media(hover:hover){.btn:hover::after{opacity:1;animation:sweep .9s ease}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+#top h1{background:linear-gradient(100deg,#fff 40%,#ecc97a 50%,#fff 60%) 0 0/200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .9s cubic-bezier(.16,1,.3,1) .35s both,textShine 6s linear 1.2s infinite}}
+#top .btn-gold{animation:float 3.5s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- scrollbars (page, modals, dashboard) ---- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(#ecc97a,#d4a84b);border-radius:999px;border:2px solid #0a0a0a}
+::-webkit-scrollbar-thumb:hover{background:#ecc97a}
+::-webkit-scrollbar-corner{background:#0a0a0a}
+@supports not selector(::-webkit-scrollbar){html,html *{scrollbar-color:#d4a84b #0a0a0a}}
